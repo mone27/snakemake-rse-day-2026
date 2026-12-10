@@ -1,0 +1,194 @@
+---
+title: Snakemake for flexible and scalable data pipelines
+subtitle: Belgium RSE Day 2026
+date: 15 Dec 2026
+author: Simone Massaro - PhD Researcher UGent
+
+format:
+    revealjs:
+        theme: [night, custom.scss]
+        slide-number: true
+---
+
+## Script soup is the start
+
+- Manual intervention
+- Local configuation
+- Lack of documentation
+- Cannot scale
+
+
+##  Beyond bash
+
+What we need:
+
+- Reproducible pipelines
+- Data provenance 
+- Scalable pipelines
+- Flexible 
+- Scalable??
+
+## Data Engineering is an established field
+
+:::: {.columns}
+
+::: {.column width="50%"}
+
+![](assets/airflow-log.png)
+
+![](assets/prefect-logo.svg)
+
+:::
+
+::: {.column width="50%"}
+
+![](assets/fundamentals_data_engineering.webp)
+
+:::
+
+::::
+
+## But doesn't work work research
+
+We also need:
+
+- **Flexibility**
+- Simplicity
+
+# Snakameke + research = 🎉
+
+<div style="text-align: center;">
+  <img src="assets/logo-snake.svg" alt="Snakemake logo" style="max-width: 100%; height: auto;">
+</div>
+
+## How to define the pipeline
+
+- set of rules:
+    - input file
+    - output file
+    - command to generate output
+
+- "wildcards" to reuse rules
+
+## Example workflow
+
+
+```{.python code-line-numbers="1-7|10-16"}
+rule to_parquet:
+    input:
+        "data/raw/iris.data",
+    output:
+        "data/iris.parquet",
+    script:
+        "scripts/csv_to_parquet.py"
+
+
+rule split:
+    input:
+        "data/iris.parquet",
+    output:
+        "data/iris_{species}.parquet",
+    script:
+        "scripts/split.py"
+
+```
+
+## How it runs
+
+::: {.incremental}
+1. User request a file `snakemake data/iris_summary.csv`
+2. If file doesn't exist or it is not up to date
+3. Find rule to produce file
+4. Do step 2 for all the rule's inputs
+
+:::
+
+
+## Rule dependencies
+
+
+![](dag.svg)
+
+
+## Flexibility
+
+:::: {.columns}
+::: {.column width="40%"}
+- Configuration file superset of Python
+- Can change file **manually**
+
+:::
+::: {.column width="50%"}
+
+```{.python}
+def species_list(wilcards):
+    return [
+        "setosa",
+         "versicolor",
+         "virginica"
+    ]
+```
+:::
+::::
+
+## Reprodubility
+
+
+- Clear definition of the pipeline
+- One command to get results
+- Container support
+
+
+
+## Provenance
+
+:::: {.columns}
+::: {.column width="50%"}
+- Automatically generate HTML report
+- Metadata for all processing step
+:::
+::: {.column width="50%"}
+![](assets/snakemake_reports.png)
+:::
+
+::::
+
+## Scalabilty
+
+Seamless scaling from local to compute cluster:
+
+`snakemake --executor slurm`
+
+- Automatic management of resources and jobs
+- Lower barries to use HPC
+
+
+## Extra features
+
+- Logging
+- Benchmarking
+- Feature rich
+
+## Snakemake
+
+<div class="columns">
+
+<div class="column" style="width: 50%;">
+Data processing pipelines for research:
+
+- Reproducible
+- Scalable
+- Flexible
+
+</div>
+
+<div class="column" style="width: 50%;">
+
+![](assets/repo-qr.png){width=250px}
+
+__https://github.com/mone27/snakemake-rse-day-2026__
+
+</div>
+
+</div>
+

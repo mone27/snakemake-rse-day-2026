@@ -1,0 +1,49 @@
+def species_list(wilcards):
+    return ["setosa", "versicolor", "virginica"]
+
+rule to_parquet:
+    input:
+        "data/raw/iris.data",
+    output:
+        "data/iris.parquet",
+    script:
+        "scripts/csv_to_parquet.py"
+
+
+rule split:
+    input:
+        "data/iris.parquet",
+    output:
+        "data/iris_{species}.parquet",
+    script:
+        "scripts/split.py"
+
+
+rule summary:
+    input:
+        expand(
+            "data/iris_{species}.parquet",
+            species=species_list,
+        ),
+    output:
+        "data/iris_summary.csv",
+    run:
+        import polars as pl
+
+        df = pl.concat([pl.read_parquet(f) for f in input])
+        df.group_by("species").agg(
+            [
+                pl.all().mean().name.suffix("_mean"),
+                pl.all().std().name.suffix("_std"),
+            ]
+        ).write_csv(output[0])
+
+
+rule make_plots:
+    input:
+        "data/iris.parquet",
+    output:
+        sepal=report("data/iris_sepal.png"),
+        petal=report("data/iris_petal.png"),
+    script:
+        "scripts/plots.py"

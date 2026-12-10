@@ -1,0 +1,7 @@
+# pixi environments
+.pixi
+!.pixi/config.toml
+*_files
+snakemake-rse-day-2026.html
+.vscode
+.snakemake

@@ -1,0 +1,19 @@
+[workspace]
+authors = ["mone27 <simone.massaro@ugent.be>"]
+channels = ["conda-forge"]
+name = "snakemake-rse-day-2026"
+platforms = ["linux-64"]
+version = "0.1.0"
+
+[tasks]
+
+[dependencies]
+polars = ">=2.2.0,<3"
+pandas = ">=3.1.2,<4"
+pyarrow = ">=26.0.1,<27"
+
+[pypi-dependencies]
+snakemake = ">=9.27.2, <10"
+ipykernel = ">=7.4.0, <8"
+plotnine = ">=0.15.9, <0.16"
+snakefmt = ">=2.1.0, <3"
