@@ -17,9 +17,13 @@ format:
 ::: {.column width="70%"}
 <h2>Snakemake for flexible and scalable data pipelines</h2>
 :::
+::: {small-text}
 Simone Massaro 
 
 PhD Researcher UGent
+
+15/12/2026 RSE Day
+:::
 ::::
 
 ## A bunch of scripts is not enough
@@ -36,16 +40,17 @@ What modern research pipelines need:
 
 ::: {.column width="50%"}
 
-![](assets/airflow-log.png)
+![](assets/airflow-log.png){width=300px}
 
-![](assets/prefect-logo.svg)
+![](assets/spark_logo.svg){width=300px}
 
 :::
 
 ::: {.column width="50%"}
 
-![](assets/fundamentals_data_engineering.webp)
-
+![](assets/prefect-logo.svg){width=300px}
+![](assets/kubernetes_logo.svg){width=300px}
+![](assets/snowflake_logo.svg){width=300px}
 :::
 
 ::::
@@ -186,7 +191,7 @@ Mature software:
 - Advanced features not always play well together
 - Documentation could be better
 
-## Snakemake
+##  ![](assets/logo-snake.svg){.logo-heading} Snakemake
 
 <div class="columns">
 
