@@ -1,5 +1,42 @@
 /*-- scss:rules --*/
 
+// Custom style from spacetwin template
+.reveal-viewport {
+  background-color: #13222a;
+  background-position: center;
+  background-size: cover;
+  background-attachment: fixed;
+}
+
+.reveal {
+  color: #fff2cb;
+  font-family: "Gill Sans MT", "Gill Sans", "Trebuchet MS", sans-serif;
+}
+
+.reveal h1,
+.reveal h2,
+.reveal h3,
+.reveal h4,
+.reveal h5,
+.reveal h6 {
+  color: #fff2cb;
+  font-family: inherit;
+}
+
 .reveal .slides section div.columns {
   column-gap: 4rem;
+}
+
+.nowrap{
+  white-space: nowrap;
+}
+
+.releal a {
+    color: #fff2cb;
+}
+
+.reveal .slide-logo {
+  top: calc(100vh - 120px);
+  left: 30px;
+  max-height: 8rem !important;
 }

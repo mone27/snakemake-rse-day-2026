@@ -8,25 +8,27 @@ format:
     revealjs:
         theme: [night, custom.scss]
         slide-number: true
+        logo: assets/logo_UGent.png
 ---
 
-## Script soup is the start
+# {background-image="assets/spacetwin_first_slide.png"}
 
-- Manual intervention
-- Local configuation
-- Lack of documentation
-- Cannot scale
+:::: {.columns}
+::: {.column width="70%"}
+<h2>Snakemake for flexible and scalable data pipelines</h2>
+:::
+Simone Massaro 
 
+PhD Researcher UGent
+::::
 
-##  Beyond bash
+## A bunch of scripts is not enough
 
-What we need:
+What modern research pipelines need:
 
-- Reproducible pipelines
-- Data provenance 
-- Scalable pipelines
-- Flexible 
-- Scalable??
+- Reproducibility
+- Traceability
+- Scalablity
 
 ## Data Engineering is an established field
 
@@ -48,26 +50,32 @@ What we need:
 
 ::::
 
-## But doesn't work work research
+## But doesn't work in research
 
 We also need:
 
+::: {.incremental}
 - **Flexibility**
 - Simplicity
+:::
 
-# Snakameke + research = 🎉
+#
+::: {.r-fit-text}
+**Snakamake + research = 🎉**
+:::
 
-<div style="text-align: center;">
+<!-- <div style="text-align: center;">
   <img src="assets/logo-snake.svg" alt="Snakemake logo" style="max-width: 100%; height: auto;">
-</div>
+</div> -->
 
 ## How to define the pipeline
 
-- set of rules:
-    - input file
-    - output file
-    - command to generate output
+- Rule:
+    - Input file
+    - Output file
+    - Command to generate output
 
+- Set of rules make a pipeline
 - "wildcards" to reuse rules
 
 ## Example workflow
@@ -107,7 +115,7 @@ rule split:
 ## Rule dependencies
 
 
-![](dag.svg)
+![](assets/dag_white_text.svg)
 
 
 ## Flexibility
@@ -163,11 +171,20 @@ Seamless scaling from local to compute cluster:
 - Lower barries to use HPC
 
 
-## Extra features
+## Extra features ... already there
+
+Mature software:
 
 - Logging
 - Benchmarking
-- Feature rich
+- Retries
+
+## Still not perfect
+
+- No official web dashboard
+- Python DSL is dangerous
+- Advanced features not always play well together
+- Documentation could be better
 
 ## Snakemake
 
@@ -186,7 +203,7 @@ Data processing pipelines for research:
 
 ![](assets/repo-qr.png){width=250px}
 
-__https://github.com/mone27/snakemake-rse-day-2026__
+[https://github.com/mone27/snakemake-rse-day-2026](https://github.com/mone27/snakemake-rse-day-2026)
 
 </div>
 

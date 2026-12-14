@@ -5,3 +5,5 @@
 snakemake-rse-day-2026.html
 .vscode
 .snakemake
+/.quarto/
+**/*.quarto_ipynb
