@@ -7,3 +7,4 @@ snakemake-rse-day-2026.html
 .snakemake
 /.quarto/
 **/*.quarto_ipynb
+_site

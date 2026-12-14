@@ -18,7 +18,7 @@ You need to have [pixi](https://pixi.sh) installed on your computer.
 ### Run the demo
 
 ```sh
-pixi run snakemake data/iris_summary.csv data/plot_sepal.png data/plot_petal.png
+pixi run snakemake data/iris_summary.csv data/iris_sepal.png data/iris_petal.png --cores 1
 ```
 
 
